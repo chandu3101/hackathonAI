@@ -4,11 +4,12 @@ from pydantic import BaseModel, Field
 from langchain.prompts import PromptTemplate
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import OllamaEmbeddings
+from localApiCall import callLocalApi
 
 def generateJsonFn(promptQuestion) :
 
 # Step 1: Define schema
-    class ActivityRequest(BaseModel):
+    class ActivityRequest(BaseModel) :
         userName: str = Field(..., description="The name of the user")
         templateType: str | None = Field(None, description="The type of template, e.g. Image, PDF (optional)")
         activityType: str = Field(..., description="The activity performed, e.g. downloaded, uploaded")
@@ -91,4 +92,7 @@ def generateJsonFn(promptQuestion) :
         parsed_output.activityType = normalize_value(parsed_output.activityType, activity_db, activity_norms)
         parsed_output.templateType = normalize_value(parsed_output.templateType, template_db, template_norms)
         # print("✅ Final JSON:", parsed_output.dict())
-        return parsed_output.dict();
+    
+    #this will call the local api of the amp and fetch the result
+    return callLocalApi(parsed_output.dict())
+        

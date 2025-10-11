@@ -2,10 +2,10 @@ import json
 from langchain_ollama import OllamaLLM
 from langchain.prompts import PromptTemplate
 
-def summarizeJson():
+def summarizeJson(userQuery, jsonDataItem):
 # ---------- Step 1: Load JSON from file ----------
-    with open("activities.json", "r", encoding="utf-8") as f:
-        data = json.load(f)
+    # with open("activities.json", "r", encoding="utf-8") as f:
+    #     data = json.load(f)
 
     # ---------- Step 2: Initialize LLM ----------
     llm = OllamaLLM(model="llama3")
@@ -27,12 +27,11 @@ def summarizeJson():
     )
 
     # ---------- Step 4: Run ----------
-    query = "Summarize which templates Jot used the most in 'Send' activity."
+    # query = "Summarize which templates Jot used the most in 'Send' activity."
+    query = userQuery
 
     raw_output = llm.invoke(prompt_template.format(
-        json_data=json.dumps(data, indent=2),
+        json_data=json.dumps(jsonDataItem, indent=2),
         query=query
     ))
-
-    # print("📊 Summary:", raw_output)
     return raw_output
